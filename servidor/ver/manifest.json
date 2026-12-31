@@ -1,0 +1,1 @@
+{"name":"Pagos Monitor","short_name":"Pagos","lang":"es","start_url":"/ver","scope":"/ver","display":"standalone","background_color":"#f6f4f8","theme_color":"#4b1c71","icons":[{"src":"/ver/icono-192.png","sizes":"192x192","type":"image/png"},{"src":"/ver/icono-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]}

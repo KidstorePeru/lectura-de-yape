@@ -107,6 +107,15 @@ const escuchar = (req, res, canal, desde) => {
   res.on('close', () => { clearInterval(vivo); conexiones--; c.oyentes.delete(res) })
 }
 
+// Versión web de Pagos Monitor. Solo puede cargar código propio y hablar con este servidor.
+const TIPOS = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/manifest+json', '.png': 'image/png', '.txt': 'text/plain; charset=utf-8' }
+const WEB = new Map(fs.readdirSync(path.join(__dirname, 'ver')).map((n) =>
+  [n === 'index.html' ? '/ver' : '/ver/' + n, { tipo: TIPOS[path.extname(n)], datos: fs.readFileSync(path.join(__dirname, 'ver', n)) }]))
+const SEGURIDAD = {
+  'content-security-policy': "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; manifest-src 'self'; media-src 'self' blob:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+  'permissions-policy': 'camera=(self), microphone=(), geolocation=()', 'referrer-policy': 'no-referrer', 'cache-control': 'no-cache'
+}
+
 const APKS = { '/PagosLector.apk': 'PagosLector.apk', '/PagosMonitor.apk': 'PagosMonitor.apk' }
 
 const servidor = http.createServer((req, res) => {
@@ -118,6 +127,9 @@ const servidor = http.createServer((req, res) => {
   if (req.method !== 'GET' && req.method !== 'HEAD') return json(res, 405, { error: 'no permitido' })
   if (u.pathname === '/salud') return json(res, 200, { ok: true, guardaEnDisco: !!ARCHIVO })
   if (u.pathname === '/') { res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-cache' }); return res.end(PAGINA) }
+  if (u.pathname === '/ver/') { res.writeHead(308, { location: '/ver' }); return res.end() }
+  const web = WEB.get(u.pathname)
+  if (web) { res.writeHead(200, { ...SEGURIDAD, 'content-type': web.tipo }); return res.end(web.datos) }
   const apk = APKS[u.pathname] && path.join(DESCARGAS, APKS[u.pathname])
   if (apk && fs.existsSync(apk)) {
     res.writeHead(200, { 'content-type': 'application/vnd.android.package-archive', 'content-length': fs.statSync(apk).size, 'cache-control': 'no-cache',

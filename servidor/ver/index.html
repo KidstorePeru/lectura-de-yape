@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#f6f4f8" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#141018" media="(prefers-color-scheme:dark)">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Pagos">
+<title>Pagos Monitor</title>
+<link rel="manifest" href="/ver/manifest.json"><link rel="icon" href="/ver/icono-192.png"><link rel="apple-touch-icon" href="/ver/icono-192.png">
+<link rel="stylesheet" href="/ver/estilo.css"></head><body>
+<svg hidden><defs>
+<symbol id="i-voz" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.200v2.100a7 7 0 0 1 0 13.400v2.100a9 9 0 0 0 0-17.600z"/></symbol>
+<symbol id="i-mudo" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm18.4.9L20 8.500l-2.1 2.1-2.1-2.1-1.4 1.4 2.1 2.1-2.1 2.1 1.4 1.4 2.1-2.1 2.1 2.1 1.4-1.4-2.1-2.100z"/></symbol>
+<symbol id="i-ajustes" viewBox="0 0 24 24"><path d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.600a.5.5 0 0 0 .1-.6l-2-3.500a.5.5 0 0 0-.6-.2l-2.5 1a7.3 7.3 0 0 0-1.7-1l-.4-2.600a.5.5 0 0 0-.5-.5h-4a.5.5 0 0 0-.5.500l-.4 2.600a7.7 7.7 0 0 0-1.7 1l-2.5-1a.5.5 0 0 0-.6.200l-2 3.500a.5.5 0 0 0 .1.600L4.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.600a.5.5 0 0 0-.1.600l2 3.500c.1.2.4.3.6.200l2.5-1c.5.4 1.1.700 1.7 1l.4 2.600c0 .2.2.5.5.5h4c.3 0 .5-.2.5-.5l.4-2.600a7.3 7.3 0 0 0 1.7-1l2.5 1c.2.1.5 0 .6-.2l2-3.500a.5.5 0 0 0-.1-.6L19.4 13zM12 15.500a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/></symbol>
+<symbol id="i-atras" viewBox="0 0 24 24"><path d="M20 11H7.800l5.6-5.600L12 4l-8 8 8 8 1.4-1.400L7.8 13H20z"/></symbol>
+<symbol id="i-ok" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-2 15-5-5 1.4-1.400L10 14.200l7.6-7.600L19 8z"/></symbol>
+</defs></svg>
+
+<main id="vincular" class="hoja" hidden>
+  <h1>Mira tus Yapes en este equipo</h1>
+  <p class="s">En el celular que tiene Yape abre Pagos Lector y toca "Mostrar código QR". Luego escanéalo desde aquí.</p>
+  <div id="camara" hidden><video id="video" playsinline muted></video><p class="s">Apunta al código QR de Pagos Lector</p></div>
+  <button id="escanear" class="b">Escanear código QR</button>
+  <form id="pegar"><label for="codigo">O pega el código de texto</label>
+    <input id="codigo" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="PAGOS2-…"><button class="b borde">Vincular</button></form>
+  <p id="error" class="error" role="alert"></p>
+  <p class="s chico">Vincula solo equipos de confianza: quien use este navegador podrá ver tus pagos.</p>
+</main>
+
+<main id="pagos" hidden>
+  <div class="lado">
+    <section class="total">
+      <div class="barra"><span id="punto"></span><span id="estado" role="status"></span>
+        <button id="mudo" class="ic"><svg><use href="#i-voz"/></svg></button>
+        <button id="abrirAjustes" class="ic" aria-label="Ajustes"><svg><use href="#i-ajustes"/></svg></button></div>
+      <p>Recibido hoy</p><strong id="suma"></strong><p id="cuantos"></p>
+    </section>
+    <button id="activarVoz" class="b verde" hidden>Activar voz</button>
+    <section id="alerta" class="alerta" role="alert" hidden></section>
+    <input id="buscar" type="search" placeholder="Buscar nombre, monto o código" aria-label="Buscar nombre, monto o código">
+    <div id="filtros" class="filtros" role="group" aria-label="Período"></div>
+  </div>
+  <div id="lista"></div>
+</main>
+
+<main id="ajustes" class="hoja" hidden>
+  <header><button id="volver" class="ic" aria-label="Volver"><svg><use href="#i-atras"/></svg></button><h1>Ajustes</h1></header>
+  <h2>Voz</h2>
+  <section class="t">
+    <label class="op"><span>Leer los pagos en voz alta<small>Suena mientras esta página esté abierta</small></span><input type="checkbox" role="switch" data-op="voz"></label>
+    <label class="op"><span>Decir el nombre</span><input type="checkbox" role="switch" data-op="nombre"></label>
+    <label class="op"><span>Decir el código de seguridad<small>Tus clientes también podrían oírlo</small></span><input type="checkbox" role="switch" data-op="codigo"></label>
+    <label class="op"><span>Repetir dos veces</span><input type="checkbox" role="switch" data-op="repetir"></label>
+    <button id="probar" class="b">Probar voz</button><p id="sinVoz" class="error" hidden>Este equipo no tiene una voz en español. Solo sonará la campana.</p>
+  </section>
+  <h2>Pantalla</h2>
+  <section class="t"><label class="op"><span>Mantener la pantalla encendida<small>Si se apaga, la voz puede dejar de sonar</small></span><input type="checkbox" role="switch" data-op="pantalla"></label></section>
+  <h2>Celular con Yape</h2>
+  <section class="t"><p id="lector"></p><button id="desvincular" class="b borde">Desvincular este equipo</button></section>
+</main>
+
+<dialog id="detalle"><div id="contenido"></div><button id="marcar" class="b"></button><button id="cerrar" class="b texto">Cerrar</button></dialog>
+<dialog id="confirmar"><h2>¿Desvincular este equipo?</h2><p>Se borrarán los pagos guardados en este navegador. Tus celulares no cambian.</p>
+<button id="siDesvincular" class="b">Desvincular</button><button id="noDesvincular" class="b texto">Cancelar</button></dialog>
+<script src="/ver/jsqr.js" defer></script><script src="/ver/app.js" defer></script></body></html>

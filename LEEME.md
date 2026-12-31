@@ -20,6 +20,15 @@ Play Protect puede bloquear Pagos Lector porque lee notificaciones. En ese caso 
 
 En Yape, las notificaciones deben estar activadas. Puedes vincular más de un celular con el mismo QR.
 
+## Versión web
+
+En la dirección de tu servidor, agrega `/ver`. Sirve en iPhone, tablet y PC. Se vincula con el mismo QR.
+
+- La voz solo suena con la página abierta, y hay que tocar "Activar voz" cada vez que se abre.
+- La primera vez muestra los pagos de los últimos 7 días. Después guarda los nuevos en ese navegador.
+- "Revisado" se guarda en cada equipo por separado.
+- En iPhone: Compartir > "Agregar a inicio", ábrela desde el ícono y vincúlala ahí.
+
 ## Para que no se cierre sola
 
 En algunas marcas hay un ajuste extra, en los dos celulares:

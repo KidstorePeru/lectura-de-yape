@@ -50,3 +50,7 @@ test('más de 250 mensajes pasan; una ráfaga abusiva se frena solo para esa IP'
   assert.ok(frenados > 50); assert.equal((await enviar(A, msg('tres'))).status, 200)
 })
 test('página', async () => { const r = await fetch(U); assert.equal(r.status, 200); assert.match(await r.text(), /PagosLector\.apk/) })
+test('versión web con protección del navegador', async () => {
+  const r = await fetch(U + '/ver'); assert.equal(r.status, 200); assert.match(r.headers.get('content-security-policy'), /script-src 'self'/)
+  for (const f of ['app.js', 'estilo.css', 'jsqr.js', 'manifest.json', 'icono-192.png', 'icono-512.png']) assert.equal((await fetch(U + '/ver/' + f)).status, 200)
+})
