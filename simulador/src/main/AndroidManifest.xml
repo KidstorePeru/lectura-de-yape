@@ -1,0 +1,6 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <application android:label="Simulador de pruebas">
+        <receiver android:name=".Simular" android:exported="true"><intent-filter><action android:name="SIMULAR" /></intent-filter></receiver>
+    </application>
+</manifest>

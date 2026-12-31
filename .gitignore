@@ -1,0 +1,7 @@
+.gradle/
+build/
+local.properties
+firma/
+.kotlin/
+*.apk
+!servidor/descargas/*.apk
