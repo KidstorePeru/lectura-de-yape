@@ -23,6 +23,7 @@
   <form id="pegar"><label for="codigo">O pega el código de texto</label>
     <input id="codigo" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="PAGOS2-…"><button class="b borde">Vincular</button></form>
   <p id="error" class="error" role="alert"></p>
+  <button class="b texto" data-instalar hidden>Agregar esta web a mi inicio</button>
   <p class="s chico">Vincula solo equipos de confianza: quien use este navegador podrá ver tus pagos.</p>
 </main>
 
@@ -35,6 +36,8 @@
       <p>Recibido hoy</p><strong id="suma"></strong><p id="cuantos"></p>
     </section>
     <button id="activarVoz" class="b verde" hidden>Activar voz</button>
+    <section id="instalar" class="inst" hidden><p><b>Ábrela como una app</b>Con su propio ícono en tu inicio.</p>
+      <button class="b chica" data-instalar>Agregar a inicio</button><button id="ahoraNo" class="ic" aria-label="Ocultar">✕</button></section>
     <section id="alerta" class="alerta" role="alert" hidden></section>
     <input id="buscar" type="search" placeholder="Buscar nombre, monto o código" aria-label="Buscar nombre, monto o código">
     <div id="filtros" class="filtros" role="group" aria-label="Período"></div>
@@ -53,12 +56,13 @@
     <button id="probar" class="b">Probar voz</button><p id="sinVoz" class="error" hidden>Este equipo no tiene una voz en español. Solo sonará la campana.</p>
   </section>
   <h2>Pantalla</h2>
-  <section class="t"><label class="op"><span>Mantener la pantalla encendida<small>Si se apaga, la voz puede dejar de sonar</small></span><input type="checkbox" role="switch" data-op="pantalla"></label></section>
+  <section class="t"><button class="b borde" data-instalar hidden>Agregar a inicio</button><label class="op"><span>Mantener la pantalla encendida<small>Si se apaga, la voz puede dejar de sonar</small></span><input type="checkbox" role="switch" data-op="pantalla"></label></section>
   <h2>Celular con Yape</h2>
   <section class="t"><p id="lector"></p><button id="desvincular" class="b borde">Desvincular este equipo</button></section>
 </main>
 
 <dialog id="detalle"><div id="contenido"></div><button id="marcar" class="b"></button><button id="cerrar" class="b texto">Cerrar</button></dialog>
+<dialog id="pasos"><h2>Agregar a inicio</h2><ol id="listaPasos"></ol><button id="entendido" class="b">Entendido</button></dialog>
 <dialog id="confirmar"><h2>¿Desvincular este equipo?</h2><p>Se borrarán los pagos guardados en este navegador. Tus celulares no cambian.</p>
 <button id="siDesvincular" class="b">Desvincular</button><button id="noDesvincular" class="b texto">Cancelar</button></dialog>
 <script src="/ver/jsqr.js" defer></script><script src="/ver/app.js" defer></script></body></html>

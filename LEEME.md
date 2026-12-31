@@ -27,7 +27,7 @@ En la dirección de tu servidor, agrega `/ver`. Sirve en iPhone, tablet y PC. Se
 - La voz solo suena con la página abierta, y hay que tocar "Activar voz" cada vez que se abre.
 - La primera vez muestra los pagos de los últimos 7 días. Después guarda los nuevos en ese navegador.
 - "Revisado" se guarda en cada equipo por separado.
-- En iPhone: Compartir > "Agregar a inicio", ábrela desde el ícono y vincúlala ahí.
+- "Agregar a inicio" la pone en tu pantalla con su ícono. En iPhone, agrégala primero y vincúlala desde el ícono.
 
 ## Para que no se cierre sola
 

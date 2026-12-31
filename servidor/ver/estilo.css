@@ -19,6 +19,8 @@ input[type=search],#codigo{width:100%;min-height:54px;border-radius:14px;border:
 .barra{display:flex;align-items:center;margin-bottom:8px}#punto{width:10px;height:10px;border-radius:50%;background:#ffc46b;margin-right:8px;flex:none}#punto.bien{background:#5be3b6}#estado{flex:1;font-size:14px;font-weight:500}
 #mudo.off{color:#ffc46b}
 .alerta{background:var(--ac);color:var(--at);border-radius:16px;padding:16px}
+.inst{display:flex;align-items:center;gap:8px;background:var(--pc);border-radius:16px;padding:10px 4px 10px 16px}.inst p{flex:1;font-size:14px}.inst p b{display:block;font-size:16px}
+.b.chica{width:auto;min-height:44px;padding:0 16px;flex:none;font-size:15px}#pasos ol{padding-left:22px;margin:8px 0}#pasos li{margin:10px 0}
 .filtros{display:flex;gap:8px;flex-wrap:wrap}.filtros button{min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--s);color:var(--s);font-size:14px;font-weight:500}
 .filtros [aria-pressed=true]{background:var(--vc);border-color:transparent;color:var(--x)}
 .dia{display:flex;justify-content:space-between;font-size:16px;color:var(--x);margin:20px 4px 8px}.dia span:last-child{color:var(--s);font-weight:400}

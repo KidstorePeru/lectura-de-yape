@@ -292,6 +292,29 @@ $('noDesvincular').onclick = () => $('confirmar').close()
 $('siDesvincular').onclick = () => { for (const k of ['vinculo', 'pagos', 'ultimo', 'lector']) localStorage.removeItem(k); location.replace('/ver') }
 for (const d of document.querySelectorAll('dialog')) d.addEventListener('click', (e) => { if (e.target === d) d.close() })
 
+/* ---------- Agregar a inicio ---------- */
+const esApp = () => navigator.standalone === true || matchMedia('(display-mode: standalone)').matches
+const esIphone = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
+let instalador = null
+function pintarInstalar () {
+  // En PC solo se ofrece si el navegador sabe hacerlo; en celular siempre hay un camino manual.
+  const puede = !esApp() && (instalador || esIphone || /Android/.test(navigator.userAgent))
+  for (const b of document.querySelectorAll('[data-instalar]')) b.hidden = !puede
+  $('instalar').hidden = !puede || guardado('sinInstalar', false)
+}
+addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); instalador = e; pintarInstalar() })
+addEventListener('appinstalled', () => { instalador = null; guardar('sinInstalar', true); for (const b of document.querySelectorAll('[data-instalar]')) b.hidden = true; $('instalar').hidden = true })
+for (const b of document.querySelectorAll('[data-instalar]')) b.onclick = async () => {
+  if (instalador) { const i = instalador; instalador = null; await i.prompt(); await i.userChoice; return pintarInstalar() }
+  $('listaPasos').replaceChildren(...(esIphone
+    ? ['Abre esta página en Safari.', 'Toca el botón Compartir (el cuadrado con una flecha hacia arriba).', 'Elige "Agregar a inicio" y confirma.', 'Abre la app desde su ícono y vincúlala ahí con el QR: el iPhone la trata como un equipo aparte.']
+    : ['Abre el menú del navegador (⋮ o ☰).', 'Elige "Agregar a pantalla principal" o "Instalar app".', 'Confirma. Si ya estás vinculado en este navegador, normalmente no tendrás que volver a hacerlo.']).map((t) => el('li', '', t)))
+  $('pasos').showModal()
+}
+$('ahoraNo').onclick = () => { guardar('sinInstalar', true); pintarInstalar() }
+$('entendido').onclick = () => $('pasos').close()
+pintarInstalar()
+
 setInterval(() => { revisar(); if (!document.hidden && !$('pagos').hidden) pintar(); if (!$('ajustes').hidden) pintarAjustes() }, 10_000)
 ;(async () => {
   const c = guardado('vinculo', null), v = c && await abrirCodigo(c)
