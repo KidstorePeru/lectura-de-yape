@@ -129,7 +129,7 @@ prueba('página de descarga', {}, async (s) => { const r = await fetch(s.U); ass
 prueba('apps', {}, async (s) => {
   for (const n of ['PagosLector.apk', 'PagosMonitor.apk']) {
     const r = await fetch(`${s.U}/${n}`), b = Buffer.from(await r.arrayBuffer()); assert.equal(r.status, 200)
-    assert.ok(b.equals(fs.readFileSync(path.join(__dirname, '..', 'descargas', n)))); assert.match(r.headers.get('content-disposition'), new RegExp(n))
+    assert.ok(b.equals(fs.readFileSync(path.join(__dirname, '..', 'descargas', n)))); assert.match(r.headers.get('content-disposition'), new RegExp(`^attachment; filename="${n.replace('.apk', '')}-\\d+\\.\\d+\\.apk"$`))
     assert.equal((await fetch(`${s.U}/${n}`, { method: 'HEAD' })).headers.get('content-length'), String(b.length))
   }
 })

@@ -188,9 +188,12 @@ const leer = (...p) => fs.readFileSync(path.join(__dirname, ...p))
 const huella = (d) => createHash('sha256').update(d).digest('hex').slice(0, 12)
 const preparar = (datos, tipo, cabeceras) => ({ datos, huella: huella(datos), gz: /^text|json/.test(tipo) ? zlib.gzipSync(datos, { level: 9 }) : null, cabeceras: { 'content-type': tipo, ...cabeceras } })
 
-const RUTAS = new Map([['/', preparar(leer('pagina.html'), TIPOS['.html'], { 'content-security-policy': "default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'" })]])
-for (const n of ['PagosLector.apk', 'PagosMonitor.apk']) if (fs.existsSync(path.join(__dirname, 'descargas', n)))
-  RUTAS.set('/' + n, preparar(leer('descargas', n), 'application/vnd.android.package-archive', { 'content-disposition': `attachment; filename="${n}"` }))
+const pagina = leer('pagina.html')
+const RUTAS = new Map([['/', preparar(pagina, TIPOS['.html'], { 'content-security-policy': "default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'" })]])
+// Bajan con la versión en el nombre: si en el celular quedó guardada la anterior, no se confunden.
+const version = /Versión ([\d.]*\d)/.exec(pagina)?.[1]
+for (const n of ['PagosLector', 'PagosMonitor']) if (fs.existsSync(path.join(__dirname, 'descargas', n + '.apk')))
+  RUTAS.set(`/${n}.apk`, preparar(leer('descargas', n + '.apk'), 'application/vnd.android.package-archive', { 'content-disposition': `attachment; filename="${n}${version ? '-' + version : ''}.apk"` }))
 // El código y el estilo llevan su huella en la dirección: una versión nueva nunca se mezcla con una vieja guardada.
 const web = Object.fromEntries(fs.readdirSync(path.join(__dirname, 'ver')).map((n) => [n, leer('ver', n)]))
 const conHuella = (n) => `/ver/${n}?v=${huella(web[n])}`
