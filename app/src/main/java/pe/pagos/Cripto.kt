@@ -39,6 +39,8 @@ class Cripto(private val secreto: ByteArray, val servidor: String) {
         private val B64 = Base64.getUrlEncoder().withoutPadding()
         /** Código para vincular: clave secreta + dirección del servidor. */
         fun nuevoCodigo(servidor: String): String = PREFIJO + B64.encodeToString(ByteArray(32).also(SecureRandom()::nextBytes)) + "@" + servidor
+        /** Si cambia la dirección del servidor se conserva la clave. */
+        fun mudar(codigo: String?, servidor: String) = if (desde(codigo) == null) nuevoCodigo(servidor) else codigo!!.trim().substringBefore('@') + "@" + servidor
         fun desde(codigo: String?): Cripto? = runCatching {
             val c = codigo!!.trim(); require(c.startsWith(PREFIJO))
             val (clave, servidor) = c.removePrefix(PREFIJO).split("@", limit = 2)

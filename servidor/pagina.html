@@ -9,17 +9,19 @@ main{max-width:560px;margin:auto;padding:32px 20px 56px}h1{font-size:30px;line-h
 section{background:var(--t);border-radius:20px;padding:22px;margin-top:18px}h2{font-size:21px;margin:0 0 4px}
 .b{display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:28px;color:#fff;text-decoration:none;font-weight:650;margin:14px 0}
 .lector{background:var(--v)}.monitor{background:var(--m)}.b:focus-visible,summary:focus-visible{outline:3px solid #d08b00;outline-offset:3px}
-ol{padding-left:22px;margin:10px 0 0}li{margin:7px 0}details{border-top:1px solid var(--l);margin-top:16px;padding-top:12px}summary{cursor:pointer;font-weight:600;min-height:32px}
+ol{padding-left:22px;margin:10px 0 0}li{margin:7px 0}details{border-top:1px solid var(--l);margin-top:16px;padding-top:12px}.pie{margin:22px 4px 0}summary{cursor:pointer;font-weight:600;min-height:32px}
 </style></head><body><main>
 <h1>Instala tus avisos de pago</h1><p class="s">Abre esta página en cada celular y descarga la app que le toca.</p>
+<section><h2>¿Ya las tienes?</h2><p class="s">Para actualizar, descarga la versión 2.1 en cada celular, instálala encima y toca "Abrir". No se pierde nada ni hay que volver a vincular. Al final de la pantalla debe decir "Versión 2.1" (en Pagos Monitor, dentro de Ajustes).</p></section>
 <section><h2>Celular que recibe los avisos</h2><p class="s">Muestra cada pago y lo dice en voz alta.</p>
 <a class="b monitor" href="/PagosMonitor.apk">Descargar Pagos Monitor</a>
-<ol><li>Abre el archivo descargado. Si Android lo pide, permite instalar desde el navegador.</li><li>Abre la app y permite los avisos y el uso de batería.</li><li>Toca "Escanear código QR" y apunta al otro celular.</li></ol></section>
+<ol><li>Abre el archivo descargado. Si Android lo pide, permite instalar desde el navegador.</li><li>Abre la app, toca "Escanear código QR" y apunta al otro celular.</li><li>Permite los avisos y el uso de batería.</li></ol></section>
 <section><h2>Celular que tiene Yape</h2><p class="s">Lee solo los avisos de Yape y los envía cifrados.</p>
 <a class="b lector" href="/PagosLector.apk">Descargar Pagos Lector</a>
-<ol><li>Instala y abre la app.</li><li>Toca "Dar permiso" y activa "Pagos Lector".</li><li>Permite el uso de batería.</li><li>Toca "Mostrar código QR".</li></ol>
-<details><summary>El permiso sale bloqueado o en gris</summary><p>Toca "Desbloquear el permiso" en la app. En la pantalla que se abre, toca el menú ⋮ de arriba y elige "Permitir ajustes restringidos". Luego vuelve a "Dar permiso".</p></details>
-<details><summary>Play Protect no me deja instalarla</summary><p>Puede pasar porque la app lee notificaciones. Instálala por WiFi desde tu PC, sin cable, con el archivo "Instalar por WiFi" del proyecto.</p></details></section>
-<section><h2>Ver los pagos en la web</h2><p class="s">Para iPhone, tablet o PC, sin instalar nada. La voz suena con la página abierta.</p>
+<ol><li>Instala y abre la app.</li><li>Toca "Dar permiso" y activa "Pagos Lector".</li><li>Permite el uso de batería.</li><li>Toca "Mostrar código QR" y escanéalo con el otro celular.</li><li>Toca "Enviar aviso de prueba": debe sonar en el otro celular.</li><li>Pide que te yapeen S/ 1: también debe sonar. Si no suena, activa las notificaciones de Yape en ese celular.</li></ol>
+<details><summary>El permiso sale bloqueado o en gris</summary><ol><li>Toca "Dar permiso" e intenta activar "Pagos Lector". Android mostrará un aviso: ciérralo.</li><li>Vuelve a la app y toca "Desbloquear el permiso". Abre el menú ⋮ de arriba y elige "Permitir ajustes restringidos" (en algunos celulares, "Permitir configuración restringida").</li><li>Vuelve a "Dar permiso" y actívalo.</li></ol></details></section>
+<section><h2>¿El celular no te deja instalarlas?</h2><p class="s">Play Protect puede bloquear Pagos Lector porque lee notificaciones. Además, durante 2027 Google empezará a bloquear las apps que no están registradas. En los dos casos, instálalas desde tu PC por WiFi, sin cable, con el archivo "Instalar por WiFi" del proyecto.</p></section>
+<section><h2>Ver los pagos en la web</h2><p class="s">Para iPhone, tablet o PC, sin instalar nada. Al abrirla, tócala una vez para activar la voz.</p>
 <a class="b monitor" href="/ver">Abrir la versión web</a></section>
+<p class="s pie">Si un celular se reinicia, desbloquéalo una vez: recién ahí Android deja funcionar las apps.</p>
 </main></body></html>

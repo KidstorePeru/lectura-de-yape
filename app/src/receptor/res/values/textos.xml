@@ -1,1 +1,6 @@
-<resources><string name="app">Pagos Monitor</string></resources>
+<resources>
+    <string name="app">Pagos Monitor</string>
+    <!-- Mensajes del lector de QR. Van también en values-es: la biblioteca trae los suyos en español y ganarían a estos. -->
+    <string name="zxing_app_name">Pagos Monitor</string>
+    <string name="zxing_msg_camera_framework_bug">No se pudo abrir la cámara. Cierra las otras apps que la usen y vuelve a probar, o usa \"Pegar código de texto\".</string>
+</resources>

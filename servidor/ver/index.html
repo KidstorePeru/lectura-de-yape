@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="utf-8">
+<html lang="es" translate="no"><head><meta charset="utf-8"><meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#f6f4f8" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#141018" media="(prefers-color-scheme:dark)">
@@ -15,10 +15,12 @@
 <symbol id="i-ok" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-2 15-5-5 1.4-1.400L10 14.200l7.6-7.600L19 8z"/></symbol>
 </defs></svg>
 
+<p id="cargando" class="vacio">Cargando… Si no avanza, revisa tu internet o actualiza el navegador.</p>
 <main id="vincular" class="hoja" hidden>
   <h1>Mira tus Yapes en este equipo</h1>
   <p class="s">En el celular que tiene Yape abre Pagos Lector y toca "Mostrar código QR". Luego escanéalo desde aquí.</p>
   <div id="camara" hidden><video id="video" playsinline muted></video><p class="s">Apunta al código QR de Pagos Lector</p></div>
+  <p id="primero" class="alerta" hidden>En iPhone, primero agrégala a tu inicio (botón de abajo) y vincúlala desde el ícono: así no se borra lo guardado.</p>
   <button id="escanear" class="b">Escanear código QR</button>
   <form id="pegar"><label for="codigo">O pega el código de texto</label>
     <input id="codigo" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="PAGOS2-…"><button class="b borde">Vincular</button></form>
@@ -36,6 +38,7 @@
       <p>Recibido hoy</p><strong id="suma"></strong><p id="cuantos"></p>
     </section>
     <button id="activarVoz" class="b verde" hidden>Activar voz</button>
+    <button id="nueva" class="b borde" hidden>Hay una versión nueva. Toca para actualizar</button>
     <section id="instalar" class="inst" hidden><p><b>Ábrela como una app</b>Con su propio ícono en tu inicio.</p>
       <button class="b chica" data-instalar>Agregar a inicio</button><button id="ahoraNo" class="ic" aria-label="Ocultar">✕</button></section>
     <section id="alerta" class="alerta" role="alert" hidden></section>
@@ -49,20 +52,24 @@
   <header><button id="volver" class="ic" aria-label="Volver"><svg><use href="#i-atras"/></svg></button><h1>Ajustes</h1></header>
   <h2>Voz</h2>
   <section class="t">
-    <label class="op"><span>Leer los pagos en voz alta<small>Suena mientras esta página esté abierta</small></span><input type="checkbox" role="switch" data-op="voz"></label>
+    <label class="op"><span>Leer los pagos en voz alta<small>Suena con esta página a la vista y la pantalla encendida</small></span><input type="checkbox" role="switch" data-op="voz"></label>
     <label class="op"><span>Decir el nombre</span><input type="checkbox" role="switch" data-op="nombre"></label>
     <label class="op"><span>Decir el código de seguridad<small>Tus clientes también podrían oírlo</small></span><input type="checkbox" role="switch" data-op="codigo"></label>
     <label class="op"><span>Repetir dos veces</span><input type="checkbox" role="switch" data-op="repetir"></label>
-    <button id="probar" class="b">Probar voz</button><p id="sinVoz" class="error" hidden>Este equipo no tiene una voz en español. Solo sonará la campana.</p>
+    <button id="probar" class="b">Probar voz</button>
+    <p id="sinSonido" class="error" role="status" hidden>No se pudo reproducir el sonido. Sube el volumen y vuelve a tocar "Probar voz".</p>
+    <p id="silencio" class="s chico" hidden>¿No escuchas nada? Quita el modo silencio del iPhone y sube el volumen. Si la pantalla se apaga sola, pon Ajustes › Pantalla › Bloqueo automático en "Nunca".</p>
+    <p id="sinVoz" class="error" hidden>Este equipo no tiene una voz en español. Solo sonará la campana.</p>
   </section>
   <h2>Pantalla</h2>
-  <section class="t"><button class="b borde" data-instalar hidden>Agregar a inicio</button><label class="op"><span>Mantener la pantalla encendida<small>Si se apaga, la voz puede dejar de sonar</small></span><input type="checkbox" role="switch" data-op="pantalla"></label></section>
+  <section class="t"><button class="b borde" data-instalar hidden>Agregar a inicio</button><label class="op"><span>Mantener la pantalla encendida<small>Si se apaga, la voz puede dejar de sonar</small></span><input type="checkbox" role="switch" data-op="pantalla"></label>
+    <p id="sinPantalla" class="s chico" hidden>Este equipo no lo permite ahora. Desactiva el ahorro de batería o alarga el tiempo en que se apaga la pantalla.</p></section>
   <h2>Celular con Yape</h2>
-  <section class="t"><p id="lector"></p><button id="desvincular" class="b borde">Desvincular este equipo</button></section>
+  <section class="t"><p id="lector"></p><button id="desvincular" class="b borde">Vincular otro celular</button></section>
 </main>
 
-<dialog id="detalle"><div id="contenido"></div><button id="marcar" class="b"></button><button id="cerrar" class="b texto">Cerrar</button></dialog>
-<dialog id="pasos"><h2>Agregar a inicio</h2><ol id="listaPasos"></ol><button id="entendido" class="b">Entendido</button></dialog>
-<dialog id="confirmar"><h2>¿Desvincular este equipo?</h2><p>Se borrarán los pagos guardados en este navegador. Tus celulares no cambian.</p>
-<button id="siDesvincular" class="b">Desvincular</button><button id="noDesvincular" class="b texto">Cancelar</button></dialog>
-<script src="/ver/jsqr.js" defer></script><script src="/ver/app.js" defer></script></body></html>
+<dialog id="detalle" aria-label="Detalle del pago"><div id="contenido"></div><button id="marcar" class="b"></button><button id="cerrar" class="b texto">Cerrar</button></dialog>
+<dialog id="pasos" aria-labelledby="tPasos"><h2 id="tPasos">Agregar a inicio</h2><ol id="listaPasos"></ol><button id="entendido" class="b">Entendido</button></dialog>
+<dialog id="confirmar" aria-labelledby="tConfirmar"><h2 id="tConfirmar">¿Vincular otro celular?</h2><p>Este equipo dejará de recibir pagos del celular actual. El historial se conserva.</p>
+<button id="siVincular" class="b">Continuar</button><button id="siDesvincular" class="b borde">Desvincular y borrar los pagos de este equipo</button><button id="noDesvincular" class="b texto" autofocus>Cancelar</button></dialog>
+<script src="/ver/app.js" defer></script></body></html>
